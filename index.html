@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#C41E3A">
+  <title>达利集团2026肇庆奖励旅游专属服务站</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ========== 登录页 ========== -->
+  <div id="loginPage" class="page active login-page">
+    <div class="login-logo-area">
+      <div class="login-logo">达</div>
+      <h1 class="login-title">达利集团2026肇庆奖励旅游</h1>
+      <p class="login-subtitle">粤味臻品·同心达利</p>
+    </div>
+    <div class="login-entries">
+      <button class="login-btn login-btn-employee" onclick="showEmployeeLogin()">
+        员工专属登录
+      </button>
+      <button class="login-btn login-btn-guest" onclick="loginAsGuest()">
+        游客免费浏览
+      </button>
+    </div>
+    <div class="login-footer">
+      <p>活动时间：2026.5.19 - 5.22</p>
+      <p>承办方：广州广之旅</p>
+    </div>
+  </div>
+
+  <!-- 员工登录弹窗 -->
+  <div id="loginModal" class="login-modal">
+    <div class="login-modal-content" style="position:relative">
+      <button class="login-modal-close" onclick="closeLoginModal()">&times;</button>
+      <h2 class="modal-title">员工专属登录</h2>
+      <form id="employeeLoginForm" onsubmit="handleEmployeeLogin(event)">
+        <div class="form-group">
+          <label class="form-label">手机号</label>
+          <div class="input-with-btn">
+            <input type="tel" class="form-input" id="phoneInput" placeholder="请输入员工手机号" maxlength="11" required>
+            <button type="button" class="btn-sms" id="smsBtn" onclick="sendSmsCode()">获取验证码</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">短信验证码</label>
+          <input type="text" class="form-input" id="codeInput" placeholder="请输入6位验证码" maxlength="6" required>
+        </div>
+        <button type="submit" class="btn-primary">一键登录</button>
+      </form>
+      <p style="text-align:center; margin-top:16px;">
+        <a href="#" onclick="showPasswordRecovery(); return false;" style="color:var(--dali-red); font-size:0.9rem;">密码找回</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ========== 游客端 ========== -->
+  <div id="guestApp" class="page">
+    <header class="app-header">
+      <div class="app-header-title">达利集团2026肇庆奖励旅游</div>
+      <div class="app-header-subtitle">游客浏览 · 粤味臻品·同心达利</div>
+    </header>
+    <nav class="nav-guest">
+      <a href="#" data-section="guest-home" class="active">首页</a>
+      <a href="#" data-section="guest-brand">品牌展示</a>
+      <a href="#" data-section="guest-highlights">活动亮点</a>
+      <a href="#" data-section="guest-guide">公开服务指南</a>
+    </nav>
+    <main class="main-content">
+      <!-- 游客首页 -->
+      <section id="guest-home" class="guest-section">
+        <div class="banner">
+          <h2 class="banner-title">粤味臻品·同心达利</h2>
+          <p class="banner-subtitle">达利集团2026肇庆奖励旅游</p>
+          <div class="countdown" id="guestCountdown">
+            <div class="countdown-item"><span class="countdown-num" id="cd-days">00</span><span class="countdown-unit">天</span></div>
+            <div class="countdown-item"><span class="countdown-num" id="cd-hours">00</span><span class="countdown-unit">时</span></div>
+            <div class="countdown-item"><span class="countdown-num" id="cd-mins">00</span><span class="countdown-unit">分</span></div>
+            <div class="countdown-item"><span class="countdown-num" id="cd-secs">00</span><span class="countdown-unit">秒</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">行程概览</h3>
+          <p style="color:var(--gray-700);">Day1 臻味入境·端城迎臻 → Day2 匠心考验·七星揽胜 → Day3 共赢挑战·鼎湖探秘 → Day4 粤味拾珍·载誉归程</p>
+          <div class="guest-lock-tip" style="margin-top:20px">
+            <p>员工登录解锁完整行程详情、团建任务、表彰盛典等</p>
+            <button class="btn-primary" onclick="showLoginFromGuest()">员工登录</button>
+          </div>
+        </div>
+      </section>
+      <!-- 游客品牌展示 -->
+      <section id="guest-brand" class="guest-section" style="display:none">
+        <div class="card">
+          <h3 class="card-title">达利集团简介</h3>
+          <p>达利集团是国内领先的食品饮料企业，以"用心做好每一份"为使命，旗下拥有达利园、好吃点、乐虎、和其正、豆本豆等知名品牌，产品涵盖糕点、薯片、饮料、豆奶等多个品类。</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">活动四大特色</h3>
+          <ul style="padding-left:20px; line-height:2;">
+            <li><strong>文化赋能</strong>：端砚文化、宋城墙、非遗体验</li>
+            <li><strong>感官体验</strong>：七星岩山水、鼎湖山氧吧</li>
+            <li><strong>团队熔炼</strong>：臻品寻踪团建任务</li>
+            <li><strong>臻心服务</strong>：专属接待、全程管家</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="card-title">承办方 · 广州广之旅</h3>
+          <p>广之旅国际旅行社，华南地区领先的旅行社，专注高品质奖励旅游与团建服务。</p>
+        </div>
+        <div class="guest-lock-tip">
+          <p>员工登录解锁详细服务信息、行程安排、互动功能</p>
+          <button class="btn-primary" onclick="showLoginFromGuest()">员工登录</button>
+        </div>
+      </section>
+      <!-- 游客活动亮点 -->
+      <section id="guest-highlights" class="guest-section" style="display:none">
+        <div class="card">
+          <h3 class="card-title">文化赋能</h3>
+          <p>深度融入肇庆端砚文化、宋城墙历史，体验非遗端砚雕刻、肇庆特色美食制作。</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">感官体验</h3>
+          <p>七星岩山水画卷、鼎湖山负氧离子森林浴，尽享粤西自然之美。</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">团队熔炼</h3>
+          <p>匠心考验、共赢挑战、品质问答三大主线任务，激发团队凝聚力。</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">臻心服务</h3>
+          <p>专属管家、专属入园通道、全程贴心服务，打造难忘臻程体验。</p>
+        </div>
+        <div class="guest-lock-tip">
+          <p>员工登录解锁团建任务详情、打卡功能、表彰盛典</p>
+          <button class="btn-primary" onclick="showLoginFromGuest()">员工登录</button>
+        </div>
+      </section>
+      <!-- 游客公开服务指南 -->
+      <section id="guest-guide" class="guest-section" style="display:none">
+        <div class="card">
+          <h3 class="card-title">5月肇庆天气建议</h3>
+          <p>5月肇庆气温约22-30℃，建议携带轻薄外套、防晒用品、雨伞。早晚温差适中，户外活动注意补水。</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">必备物品清单</h3>
+          <ul style="padding-left:20px; line-height:2;">
+            <li>身份证、手机、充电器</li>
+            <li>防晒霜、遮阳帽、墨镜</li>
+            <li>轻便运动鞋、舒适衣物</li>
+            <li>常用药品、雨具</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="card-title">全国紧急电话</h3>
+          <div class="emergency-grid">
+            <div class="emergency-item"><span>报警</span><a href="tel:110" class="btn-call">110</a></div>
+            <div class="emergency-item"><span>急救</span><a href="tel:120" class="btn-call">120</a></div>
+            <div class="emergency-item"><span>火警</span><a href="tel:119" class="btn-call">119</a></div>
+            <div class="emergency-item"><span>政务热线</span><a href="tel:12345" class="btn-call">12345</a></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">肇庆景区公开信息</h3>
+          <p>七星岩、鼎湖山为肇庆核心景区，建议提前关注官方公众号获取最新开放时间及票务信息。</p>
+        </div>
+        <div class="guest-lock-tip">
+          <p>员工登录解锁酒店/景点专属服务、接驳车信息、忌口报备等</p>
+          <button class="btn-primary" onclick="showLoginFromGuest()">员工登录</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========== 员工端 ========== -->
+  <div id="employeeApp" class="page">
+    <header class="app-header">
+      <div class="app-header-title" id="welcomeText">欢迎您，共赴肇庆臻程</div>
+      <div class="app-header-subtitle">粤味臻品·同心达利 · 2026.5.19-5.22</div>
+    </header>
+    <main class="app-frame">
+      <div class="main-content">
+        <!-- 员工首页 -->
+        <section id="emp-home" class="emp-section">
+          <div class="banner">
+            <h2 class="banner-title" id="employeeWelcome">欢迎您，共赴肇庆臻程</h2>
+            <p class="banner-subtitle">达利集团2026肇庆奖励旅游</p>
+            <div class="countdown" id="empCountdown">
+              <div class="countdown-item"><span class="countdown-num" id="emp-cd-days">00</span><span class="countdown-unit">天</span></div>
+              <div class="countdown-item"><span class="countdown-num" id="emp-cd-hours">00</span><span class="countdown-unit">时</span></div>
+              <div class="countdown-item"><span class="countdown-num" id="emp-cd-mins">00</span><span class="countdown-unit">分</span></div>
+              <div class="countdown-item"><span class="countdown-num" id="emp-cd-secs">00</span><span class="countdown-unit">秒</span></div>
+            </div>
+          </div>
+          <div class="notice-bar" id="noticeBar" style="display:none">
+            <span class="notice-bar-icon">📢</span>
+            <span id="noticeText">您有未读通知</span>
+          </div>
+          <div class="card">
+            <h3 class="card-title">快捷操作</h3>
+            <div class="quick-actions">
+              <a href="#" class="quick-btn" data-nav="emp-tasks"><span class="quick-btn-icon">📅</span>今日打卡</a>
+              <a href="#" class="quick-btn" data-nav="emp-emergency"><span class="quick-btn-icon">🆘</span>紧急求助</a>
+              <a href="#" class="quick-btn" data-nav="emp-service"><span class="quick-btn-icon">🍽️</span>忌口报备</a>
+            </div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">随队总负责人</h3>
+            <p>张经理 138****8888</p>
+            <a href="tel:13800008888" class="btn-call" style="margin-top:8px">一键拨打</a>
+          </div>
+        </section>
+        <!-- 行程总览 -->
+        <section id="emp-itinerary" class="emp-section" style="display:none">
+          <div class="card">
+            <h3 class="card-title">行程总览</h3>
+            <div class="itinerary-day expanded">
+              <div class="itinerary-day-header">Day1 臻味入境·端城迎臻</div>
+              <div class="itinerary-day-body">
+                <div class="itinerary-item"><span class="itinerary-time">14:00</span> 酒店大堂集合签到</div>
+                <div class="itinerary-item"><span class="itinerary-time">15:30</span> 宋城墙文化探访 <a href="https://uri.amap.com/marker?position=112.4655,23.0515" target="_blank" class="btn-nav-map">地图导航</a></div>
+                <div class="itinerary-item"><span class="itinerary-time">18:30</span> 欢迎晚宴</div>
+              </div>
+            </div>
+            <div class="itinerary-day">
+              <div class="itinerary-day-header">Day2 匠心考验·七星揽胜</div>
+              <div class="itinerary-day-body">
+                <div class="itinerary-item"><span class="itinerary-time">08:30</span> 七星岩景区，团建任务 <a href="https://uri.amap.com/marker?position=112.4685,23.0635" target="_blank" class="btn-nav-map">地图导航</a></div>
+                <div class="itinerary-item"><span class="itinerary-time">12:00</span> 景区内午餐</div>
+                <div class="itinerary-item"><span class="itinerary-time">14:00</span> 端砚文化体验</div>
+              </div>
+            </div>
+            <div class="itinerary-day">
+              <div class="itinerary-day-header">Day3 共赢挑战·鼎湖探秘</div>
+              <div class="itinerary-day-body">
+                <div class="itinerary-item"><span class="itinerary-time">09:00</span> 鼎湖山团建 <a href="https://uri.amap.com/marker?position=112.5568,23.1589" target="_blank" class="btn-nav-map">地图导航</a></div>
+                <div class="itinerary-item"><span class="itinerary-time">19:00</span> 表彰盛典</div>
+              </div>
+            </div>
+            <div class="card" style="margin-top:20px">
+            <h3 class="card-title">家属专属</h3>
+            <p><strong>参与环节</strong>：欢迎晚宴、七星岩/鼎湖山行程（部分项目有年龄限制）</p>
+            <p><strong>年龄限制</strong>：部分体验项目需年满12周岁</p>
+            <p><strong>安全提示</strong>：请家属听从随队安排，照顾好老人与儿童</p>
+          </div>
+          <div class="itinerary-day">
+              <div class="itinerary-day-header">Day4 粤味拾珍·载誉归程</div>
+              <div class="itinerary-day-body">
+                <div class="itinerary-item"><span class="itinerary-time">09:00</span> 自由活动/返程准备</div>
+                <div class="itinerary-item"><span class="itinerary-time">12:00</span> 退房、返程</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">资料下载</h3>
+            <a href="#" class="btn-primary" onclick="downloadFile('行程手册')">4天行程手册PDF</a>
+            <a href="#" class="btn-primary" style="margin-top:12px; display:block; text-align:center; text-decoration:none" onclick="downloadFile('家属须知')">家属须知文档</a>
+          </div>
+        </section>
+        <!-- 团建任务 -->
+        <section id="emp-tasks" class="emp-section" style="display:none">
+          <div class="card">
+            <h3 class="card-title">臻品寻踪 · 三大主线任务</h3>
+            <p><strong>匠心考验</strong>：七星岩指定点位完成挑战</p>
+            <p><strong>共赢挑战</strong>：鼎湖山团队协作任务</p>
+            <p><strong>品质问答</strong>：达利产品知识竞答</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">我的小组</h3>
+            <p id="groupInfo">第一组 · 组长：李组长 139****9999</p>
+            <a href="tel:13900009999" class="btn-call">拨打组长</a>
+          </div>
+          <div class="card">
+            <h3 class="card-title">任务打卡</h3>
+            <p style="margin-bottom:12px">仅组长可提交打卡，组员可查看进度</p>
+            <div class="form-group"><label class="form-label">任务节点</label><select class="form-select" id="taskSelect"><option>匠心考验-点位A</option><option>共赢挑战-任务1</option><option>品质问答</option></select></div>
+            <div class="form-group"><label class="form-label">打卡照片</label><input type="file" class="form-input" accept="image/*"></div>
+            <button class="btn-primary" onclick="submitCheckin()">提交打卡</button>
+            <div class="submit-success" id="checkinSuccess">打卡成功！</div>
+          </div>
+        </section>
+        <!-- 表彰盛典 -->
+        <section id="emp-awards" class="emp-section" style="display:none">
+          <div class="card">
+            <h3 class="card-title">表彰盛典</h3>
+            <p><strong>时间</strong>：Day3 19:00</p>
+            <p><strong>地点</strong>：酒店宴会厅</p>
+            <p><strong>流程</strong>：嘉宾演讲 → 颁奖 → AR光影秀 → 私享夜</p>
+            <p><strong>着装</strong>：正装/商务休闲</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">奖项设置</h3>
+            <p>品质之星、共赢之星、匠心之星等，盛典当天揭晓获奖名单。</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">获奖名单</h3>
+            <p style="color:var(--gray-500)">盛典当天自动解锁，敬请期待</p>
+          </div>
+        </section>
+        <!-- 服务指南 -->
+        <section id="emp-service" class="emp-section" style="display:none">
+          <div class="card">
+            <h3 class="card-title">忌口报备</h3>
+            <form onsubmit="submitDiet(event)">
+              <div class="form-group"><label class="form-label">忌口类型</label><select class="form-select" id="dietType"><option>无</option><option>海鲜过敏</option><option>辣忌口</option><option>宗教饮食</option><option>其他</option></select></div>
+              <div class="form-group"><label class="form-label">过敏史/备注</label><input type="text" class="form-input" id="dietNote" placeholder="选填"></div>
+              <button type="submit" class="btn-primary">提交</button>
+            </form>
+            <div class="submit-success" id="dietSuccess">报备成功！</div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">酒店服务</h3>
+            <p>肇庆某星级酒店 · 入住14:00 / 退房12:00</p>
+            <a href="https://uri.amap.com/search?keyword=肇庆酒店" target="_blank" class="btn-nav-map">地图导航</a>
+          </div>
+          <div class="card">
+            <h3 class="card-title">特殊需求报备</h3>
+            <form onsubmit="submitSpecialNeed(event)">
+              <div class="form-group"><label class="form-label">身体情况/照顾需求</label><select class="form-select" id="specialNeed"><option>无</option><option>老人随行需照顾</option><option>儿童随行需照顾</option><option>行动不便需协助</option><option>其他特殊需求</option></select></div>
+              <div class="form-group"><label class="form-label">补充说明</label><input type="text" class="form-input" id="specialNote" placeholder="选填"></div>
+              <button type="submit" class="btn-primary">提交</button>
+            </form>
+            <div class="submit-success" id="specialNeedSuccess">报备成功！</div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">应急电话</h3>
+            <div class="emergency-grid">
+              <div class="emergency-item"><span>随队张经理</span><a href="tel:13800008888" class="btn-call">拨打</a></div>
+              <div class="emergency-item"><span>酒店前台</span><a href="tel:07581234567" class="btn-call">拨打</a></div>
+              <div class="emergency-item"><span>急救120</span><a href="tel:120" class="btn-call">拨打</a></div>
+            </div>
+          </div>
+        </section>
+        <!-- 互动专区 -->
+        <section id="emp-interact" class="emp-section" style="display:none">
+          <div class="card">
+            <h3 class="card-title">照片墙</h3>
+            <div class="form-group"><input type="file" class="form-input" accept="image/*,video/*" multiple></div>
+            <input type="text" class="form-input" placeholder="添加话题 #达利肇庆之旅#" style="margin-bottom:12px">
+            <button class="btn-primary">上传</button>
+          </div>
+          <div class="card">
+            <h3 class="card-title">祝福留言板</h3>
+            <div class="form-group"><select class="form-select"><option>实名</option><option>匿名</option></select></div>
+            <div class="form-group"><textarea class="form-textarea" placeholder="写下您的祝福..."></textarea></div>
+            <button class="btn-primary">发送</button>
+          </div>
+          <div class="card">
+            <h3 class="card-title">非遗体验预约</h3>
+            <form onsubmit="submitReserve(event)">
+              <div class="form-group"><label class="form-label">体验项目</label><select class="form-select"><option>端砚雕刻</option><option>非遗美食制作</option></select></div>
+              <button type="submit" class="btn-primary">提交预约</button>
+            </form>
+            <div class="submit-success" id="reserveSuccess">预约成功！体验时间将另行通知</div>
+          </div>
+        </section>
+        <!-- 紧急通知 -->
+        <section id="emp-emergency" class="emp-section" style="display:none">
+          <div class="notice-bar"><span class="notice-bar-icon">📢</span><span>实时通知：请关注行程安排，准时集合</span></div>
+          <div class="card">
+            <h3 class="card-title">一键求助</h3>
+            <form onsubmit="submitHelp(event)">
+              <div class="form-group"><label class="form-label">问题描述</label><textarea class="form-textarea" id="helpDesc" required placeholder="请简要描述您遇到的问题"></textarea></div>
+              <button type="submit" class="btn-primary">提交求助</button>
+            </form>
+            <div class="submit-success" id="helpSuccess">求助已提交，工作人员将尽快联系您</div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">应急电话大全</h3>
+            <div class="emergency-grid">
+              <div class="emergency-item"><span>报警110</span><a href="tel:110" class="btn-call">拨打</a></div>
+              <div class="emergency-item"><span>急救120</span><a href="tel:120" class="btn-call">拨打</a></div>
+              <div class="emergency-item"><span>火警119</span><a href="tel:119" class="btn-call">拨打</a></div>
+              <div class="emergency-item"><span>随队张经理</span><a href="tel:13800008888" class="btn-call">拨打</a></div>
+            </div>
+          </div>
+        </section>
+        <!-- 个人中心 -->
+        <section id="emp-profile" class="emp-section" style="display:none">
+          <div class="profile-header">
+            <div class="profile-avatar" id="profileAvatar">达</div>
+            <div class="profile-name" id="profileName">员工姓名</div>
+            <p style="color:var(--gray-500)" id="profilePhone">138****8888</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">我的提交</h3>
+            <p>忌口报备、特殊需求、预约、打卡、求助记录及处理状态</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">账号设置</h3>
+            <a href="#" class="menu-item" onclick="logout(); return false">退出登录</a>
+          </div>
+        </section>
+      </div>
+    </main>
+    <!-- 员工悬浮导航 -->
+    <nav class="nav-float">
+      <div class="nav-float-inner">
+        <a href="#" class="nav-item active" data-nav="emp-home"><span class="nav-item-icon">🏠</span>首页</a>
+        <a href="#" class="nav-item" data-nav="emp-itinerary"><span class="nav-item-icon">📅</span>行程</a>
+        <a href="#" class="nav-item" data-nav="emp-tasks"><span class="nav-item-icon">🎯</span>团建</a>
+        <a href="#" class="nav-item" data-nav="emp-awards"><span class="nav-item-icon">🏆</span>表彰</a>
+        <a href="#" class="nav-item" data-nav="emp-service"><span class="nav-item-icon">📋</span>服务</a>
+        <a href="#" class="nav-item" data-nav="emp-interact"><span class="nav-item-icon">💬</span>互动</a>
+        <a href="#" class="nav-item" data-nav="emp-emergency"><span class="nav-item-icon">🆘</span>紧急</a>
+        <a href="#" class="nav-item" data-nav="emp-profile"><span class="nav-item-icon">👤</span>我的</a>
+      </div>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
